@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tl-catalog-graphql"
+version = "0.1.0"
+description = "Governed local GraphQL catalog on Thirsty-Lang 0.9.25"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["thirsty-lang==0.9.25","graphql-core==3.2.8","websockets==16.0"]
+
+[project.scripts]
+tl-graphql = "tl_graphql.cli:main"
+
+[tool.setuptools.package-data]
+tl_graphql = ["*.thirsty", "*.tarl", "*.graphql"]

@@ -1,0 +1,5 @@
+type Author { id: Int!, name: String! }
+type Book { id: Int!, title: String!, author: Author!, internalNote: String }
+type Query { books(first: Int = 10, after: Int = 0): [Book!]! }
+type Mutation { addBook(title: String!, authorId: Int!): Book! }
+type Subscription { bookAdded(after: Int = 0): Book! }

@@ -1,0 +1,356 @@
+[
+  {
+    "schema": "FLS-1",
+    "id": "TL-GRAPHQLAPI-0001",
+    "repository": "IAmSoThirsty/thirsty-lang-graphql-api",
+    "owner": "Thirsty",
+    "title": "Typed schema, queries and pagination",
+    "contract": "GraphQL-core schema executes bounded typed queries with stable pages.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "864d0783e1e6f2bd774c0eb908b8bde1c05b816c",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.GQL.QUERY",
+        "expected": "Known query values and next page match fixture.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.GQL.SCHEMA",
+        "expected": "Introspection, aliases and invalid schema selections refuse.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-GRAPHQLAPI-0002",
+    "repository": "IAmSoThirsty/thirsty-lang-graphql-api",
+    "owner": "Thirsty",
+    "title": "Governed mutations",
+    "contract": "Native rule requires editor authority; SQLite insert and audit write are atomic.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "864d0783e1e6f2bd774c0eb908b8bde1c05b816c",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.GQL.MUTATION",
+        "expected": "Reader refusal has no state change; approved editor insert has a receipt.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.GQL.ROLLBACK",
+        "expected": "Audit failure rolls back mutation without state drift.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-GRAPHQLAPI-0003",
+    "repository": "IAmSoThirsty/thirsty-lang-graphql-api",
+    "owner": "Thirsty",
+    "title": "Batch relationship reads",
+    "contract": "Each list query batch loads its distinct authors once instead of issuing N additional selects.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "864d0783e1e6f2bd774c0eb908b8bde1c05b816c",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.GQL.QUERY",
+        "expected": "Book list plus authors uses two SQL selects.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-GRAPHQLAPI-0004",
+    "repository": "IAmSoThirsty/thirsty-lang-graphql-api",
+    "owner": "Thirsty",
+    "title": "Restricted fields and local authentication",
+    "contract": "Fixture roles and ephemeral tokens bind the native guard to a local operation.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "864d0783e1e6f2bd774c0eb908b8bde1c05b816c",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.GQL.PRIVATE",
+        "expected": "Reader sees null errors for protected fields; editor sees the note.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-GRAPHQLAPI-0005",
+    "repository": "IAmSoThirsty/thirsty-lang-graphql-api",
+    "owner": "Thirsty",
+    "title": "Local WebSocket subscriptions",
+    "contract": "A real loopback socket emits authorized records and terminates on grant expiry.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "864d0783e1e6f2bd774c0eb908b8bde1c05b816c",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.GQL.SUBSCRIPTION",
+        "expected": "Receive known stream data once and see completion on expiry.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-GRAPHQLAPI-0006",
+    "repository": "IAmSoThirsty/thirsty-lang-graphql-api",
+    "owner": "Thirsty",
+    "title": "Remote JWT and identity integration",
+    "contract": "Not implemented; ephemeral loopback fixture keys only.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "864d0783e1e6f2bd774c0eb908b8bde1c05b816c",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.GQL.OPEN",
+        "expected": "Requires separate implementation and testing.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "missing-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-GRAPHQLAPI-0007",
+    "repository": "IAmSoThirsty/thirsty-lang-graphql-api",
+    "owner": "Thirsty",
+    "title": "Full GraphQL transport and explorer",
+    "contract": "Interactive explorer, arbitrary document syntax, multi-operation WS and external adapter integration remain open.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "864d0783e1e6f2bd774c0eb908b8bde1c05b816c",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.GQL.OPEN",
+        "expected": "Requires separate implementation and testing.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "missing-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  }
+]

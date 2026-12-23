@@ -1,0 +1,17 @@
+module catalog_guard: governed
+import "thirst::json" as json
+
+glass rule(req) {
+    thirsty (not req.active) { return "deny" }
+    thirsty (req.op == "read" or req.op == "subscribe") {
+        thirsty (req.role == "reader" or req.role == "editor") { return req.op }
+    }
+    thirsty (req.op == "internal" or req.op == "write") {
+        thirsty (req.role == "editor") { return req.op }
+    }
+    return "deny"
+}
+
+drink mut wire: String
+sip wire
+pour json.stringify(rule(json.parse(wire)))

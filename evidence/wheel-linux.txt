@@ -1,0 +1,30 @@
+Profile: linux-reference-wheel
+Host: Linux x86_64 / Python 3.12.16
+Source tag revision: 980cd7b38e96d607b7a4a3f8846957814abf1daf
+Published wheel SHA-256: 6baa99ed532b70e09182b55face8d7846a7212baf2d4d28d18fa7c5355d0bad0
+Frozen corpus SHA-256: d8fe4cc6fc1d5f28ff64a1b627b9c2d03ea21f7d89a59e58053c11aa508e0c55
+
+PASS PROD.GQL.QUERY
+PASS PROD.GQL.MUTATION
+PASS PROD.GQL.PRIVATE
+PASS PROD.GQL.ROLLBACK
+PASS PROD.GQL.SCHEMA
+PASS PROD.GQL.SUBSCRIPTION
+6/6 checks passed.
+
+Selected TL0925-C1 cases:
+PASS TL0925.CLI.VERSION
+PASS TL0925.GOV.STDOUT-ALLOW
+PASS TL0925.GOV.STDOUT-DENY
+PASS TL0925.LANG.RESOURCE-LIMIT
+
+Reviewed implementation file hashes:
+7cf484905b8ec2def927833d40749ac3dac68fd850911d25d1c5c0eecea4b89f  pyproject.toml
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  src/tl_graphql/__init__.py
+b4deb545c9f46928e49f6fd1a65bbddbf3f3e229ce1ac35c745605e68a1b5d71  src/tl_graphql/catalog.graphql
+9b0eb433112a6825dde2acbe1f6d91e8c4331e78f39267334a8c430ca1b726a7  src/tl_graphql/cli.py
+51e6f065cedb074afa15c8b2907785878f53793937e574b7148058744698e76a  src/tl_graphql/guard.thirsty
+75289dd1e96cadbfb746d94b3bd09c3b5bc488c3d0c458d238014bc7e1a42e70  src/tl_graphql/runner.tarl
+7a9bd8cd6f0f61bb40f1cd515199a2e24e4b5b23ae73294f5b0e4ee4fd7baebe  tests/verify.py
+
+Scope: loopback catalog on Linux; no external identity-provider integration.
